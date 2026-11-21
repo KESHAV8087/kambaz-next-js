@@ -22,6 +22,15 @@ export default function TOC() {
           GitHub repository
         </a>
       </p>
+      <p>
+        <a id="wd-server-github" href="https://github.com/KESHAV8087/webdev-server" target="_blank" rel="noreferrer">
+          Node server GitHub repository
+        </a>
+        {" · "}
+        <a id="wd-server-url" href="https://webdev-server-s0t4.onrender.com" target="_blank" rel="noreferrer">
+          Deployed Node server
+        </a>
+      </p>
       <ul>
         {links.map((link) => (
           <li key={link.href}>
