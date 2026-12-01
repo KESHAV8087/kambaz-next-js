@@ -5,6 +5,10 @@ import type {
 export const HTTP_SERVER =
   process.env.NEXT_PUBLIC_HTTP_SERVER ?? "http://localhost:4000";
 
+// Requests go to this same site under /kambaz-api, which next.config.ts forwards
+// to HTTP_SERVER. Keeping them same-site makes the session cookie first-party.
+const API_BASE = "/kambaz-api";
+
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
@@ -15,7 +19,7 @@ export class ApiError extends Error {
 
 // Every call sends the session cookie so the server knows who is signed in.
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const response = await fetch(`${HTTP_SERVER}${path}`, {
+  const response = await fetch(`${API_BASE}${path.replace(/^\/api/, "")}`, {
     method,
     credentials: "include",
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
