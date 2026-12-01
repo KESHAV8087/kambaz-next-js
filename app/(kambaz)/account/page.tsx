@@ -1,6 +1,14 @@
-import { redirect } from "next/navigation";
+"use client";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useAccountStore } from "../stores/useAccountStore";
 
-// "/account" redirects to the Sign in screen.
+// "/account" goes to Profile when signed in, otherwise to Sign in.
 export default function Account() {
-  redirect("/account/signin");
+  const currentUser = useAccountStore((state) => state.currentUser);
+  const router = useRouter();
+  useEffect(() => {
+    router.replace(currentUser ? "/account/profile" : "/account/signin");
+  }, [currentUser, router]);
+  return null;
 }

@@ -5,6 +5,7 @@ import { FaCheckCircle, FaTrash } from "react-icons/fa";
 import { FaPencil, FaPlus } from "react-icons/fa6";
 import { IoEllipsisVertical } from "react-icons/io5";
 import { useModulesStore } from "../../../stores/useModulesStore";
+import { useAccountStore } from "../../../stores/useAccountStore";
 
 export default function Modules({ cid }: { cid: string }) {
   const allModules = useModulesStore((state) => state.modules);
@@ -13,10 +14,12 @@ export default function Modules({ cid }: { cid: string }) {
   const updateModule = useModulesStore((state) => state.updateModule);
   const editModule = useModulesStore((state) => state.editModule);
   const [moduleName, setModuleName] = useState("");
+  const canEdit = useAccountStore((state) => state.currentUser?.role === "FACULTY");
   const modules = allModules.filter((module) => module.course === cid);
 
   return (
     <div>
+      {canEdit && (
       <div id="wd-modules-controls" className="flex items-center gap-2 mb-4">
         <input
           id="wd-module-name"
@@ -36,6 +39,7 @@ export default function Modules({ cid }: { cid: string }) {
           <FaPlus /> Module
         </button>
       </div>
+      )}
 
       <ul id="wd-modules" className="list-none p-0 space-y-4">
         {modules.map((module) => (
@@ -54,16 +58,20 @@ export default function Modules({ cid }: { cid: string }) {
               ) : (
                 <span className="flex-1">{module.name}</span>
               )}
+              {canEdit && (
               <FaPencil
                 className="wd-edit-module text-blue-600 cursor-pointer"
                 title="Edit module"
                 onClick={() => editModule(module._id)}
               />
+              )}
+              {canEdit && (
               <FaTrash
                 className="wd-delete-module text-red-600 cursor-pointer"
                 title="Delete module"
                 onClick={() => deleteModule(module._id)}
               />
+              )}
               <FaCheckCircle className="text-green-600" />
               <IoEllipsisVertical className="text-xl" />
             </div>
