@@ -42,6 +42,9 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   return data as T;
 }
 
+// Lets feature modules (such as Pazza) reuse the same request helper.
+export const apiRequest = request;
+
 // Account
 export const signin = (username: string, password: string) =>
   request<User>("POST", "/api/users/signin", { username, password });

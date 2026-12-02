@@ -21,7 +21,7 @@ export default function Breadcrumb({ cid }: { cid: string }) {
   }, [cid, cached]);
 
   const segment = pathname.split("/")[3] ?? "";
-  const section = segment ? segment.charAt(0).toUpperCase() + segment.slice(1) : "";
+  const section = segment === "piazza" ? "Pazza" : segment ? segment.charAt(0).toUpperCase() + segment.slice(1) : "";
   return (
     <h2 id="wd-course-heading" className="text-2xl font-bold text-red-700">
       {name}

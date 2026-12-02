@@ -9,11 +9,12 @@ export default function Landing() {
         <span className="font-semibold">Kambaz</span>
       </header>
       <section className="flex-1 px-6 py-16 max-w-2xl">
-        <h1 className="text-4xl font-bold mb-4">Kambaz Quizzes</h1>
+        <h1 className="text-4xl font-bold mb-4">Kambaz Pazza</h1>
         <p className="text-lg text-gray-700 mb-8">
-          A quizzes section for Kambaz, the CS 5610 learning management system. Faculty create,
-          edit, preview, and publish quizzes with multiple choice, true or false, and fill in the
-          blank questions. Students take published quizzes and review their last attempt.
+          Pazza is a question and answer forum built into Kambaz, the CS 5610 learning management
+          system. Each course has its own Pazza, where students and instructors post questions and
+          notes, answer them, and hold follow-up discussions organized into folders. Open a course
+          and click Pazza in the course navigation.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link id="wd-landing-open-kambaz" href="/account/signin"

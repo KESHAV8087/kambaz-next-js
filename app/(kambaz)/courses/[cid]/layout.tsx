@@ -15,7 +15,7 @@ export default async function CoursesLayout({
       <hr className="my-3" />
       <div className="flex gap-6">
         <CourseNavigation cid={cid} />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1 min-w-0">{children}</div>
       </div>
     </div>
   );

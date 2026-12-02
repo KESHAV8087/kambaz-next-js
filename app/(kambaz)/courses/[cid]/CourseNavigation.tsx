@@ -7,7 +7,7 @@ export default function CourseNavigation({ cid }: { cid: string }) {
   const links = [
     { label: "Home", path: "home" },
     { label: "Modules", path: "modules" },
-    { label: "Piazza", path: "piazza" },
+    { label: "Pazza", path: "piazza" },
     { label: "Zoom", path: "zoom" },
     { label: "Assignments", path: "assignments" },
     { label: "Quizzes", path: "quizzes" },
