@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { HTTP_SERVER } from "./lab5/server";
 
 export default function TOC() {
   const pathname = usePathname();
@@ -10,6 +11,7 @@ export default function TOC() {
     { id: "wd-lab3-link", href: "/labs/lab3", label: "Lab 3" },
     { id: "wd-lab4-link-toc", href: "/labs/lab4", label: "Lab 4" },
     { id: "wd-lab5-link", href: "/labs/lab5", label: "Lab 5" },
+    { id: "wd-lab6-link", href: "/labs/lab6", label: "Lab 6" },
   ];
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(href + "/");
@@ -27,7 +29,7 @@ export default function TOC() {
           Node server GitHub repository
         </a>
         {" · "}
-        <a id="wd-server-url" href="https://webdev-server-s0t4.onrender.com" target="_blank" rel="noreferrer">
+        <a id="wd-server-url" href={HTTP_SERVER} target="_blank" rel="noreferrer">
           Deployed Node server
         </a>
       </p>
@@ -46,8 +48,8 @@ export default function TOC() {
         ))}
         <li><Link id="wd-home-link" href="/dashboard" className="text-blue-700">Kambaz</Link></li>
         <li>
-          <a id="wd-toc-book-link" href="https://kambaz.dev/book/ch1" target="_blank" rel="noreferrer">
-            Chapter 1
+          <a id="wd-toc-book-link" href="https://kambaz.dev/book/ch6" target="_blank" rel="noreferrer">
+            Chapter 6
           </a>
         </li>
         <li id="wd-toc-note">KESHAV ADKAR: &quot;Structure first, polish later.&quot;</li>

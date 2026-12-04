@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HTTP_SERVER } from "./lab5/server";
 
 export default function Labs() {
   return (
@@ -14,6 +15,7 @@ export default function Labs() {
         <li><Link href="/labs/lab3">Lab 3</Link></li>
         <li><Link id="wd-lab4-link" href="/labs/lab4">Lab 4</Link></li>
         <li><Link href="/labs/lab5">Lab 5</Link></li>
+        <li><Link href="/labs/lab6">Lab 6</Link></li>
       </ul>
 
       <h3>Kambaz</h3>
@@ -25,6 +27,16 @@ export default function Labs() {
       <p>
         <a id="wd-github" href="https://github.com/KESHAV8087/kambaz-next-js" target="_blank" rel="noreferrer">
           My GitHub repository
+        </a>
+      </p>
+      <p>
+        <a id="wd-labs-server-github" href="https://github.com/KESHAV8087/webdev-server" target="_blank" rel="noreferrer">
+          Node server GitHub repository
+        </a>
+      </p>
+      <p>
+        <a id="wd-labs-server-url" href={HTTP_SERVER} target="_blank" rel="noreferrer">
+          Deployed Node server
         </a>
       </p>
     </div>
