@@ -163,10 +163,10 @@ export default function Quizzes() {
                     {menuFor === quiz._id && (
                       <>
                         <div className="fixed inset-0 z-10" onClick={() => setMenuFor(null)} />
-                        <ul className="wd-quiz-menu absolute right-0 top-8 z-20 w-40 bg-white border border-gray-300 rounded shadow">
+                        <ul className="wd-quiz-menu absolute right-0 top-8 z-20 w-48 bg-white border border-gray-300 rounded shadow">
                           <li>
                             <button className="w-full text-left px-3 py-2 hover:bg-gray-100"
-                              onClick={() => router.push(`/courses/${cid}/quizzes/${quiz._id}/edit`)}>
+                              onClick={() => router.push(`/courses/${cid}/quizzes/${quiz._id}`)}>
                               Edit
                             </button>
                           </li>
@@ -180,6 +180,19 @@ export default function Quizzes() {
                               Delete
                             </button>
                           </li>
+                          <li className="border-t border-gray-200 px-3 pt-2 pb-1 text-xs font-semibold uppercase text-gray-500">Sort</li>
+                          {([["name", "By name"], ["due", "By due date"], ["available", "By available date"]] as [SortKey, string][]).map(([key, label]) => (
+                            <li key={key}>
+                              <button className={`w-full text-left px-3 py-2 hover:bg-gray-100 ${sortBy === key ? "font-semibold" : ""}`}
+                                aria-pressed={sortBy === key}
+                                onClick={() => {
+                                  setSortBy(key);
+                                  setMenuFor(null);
+                                }}>
+                                {sortBy === key ? "✓ " : ""}{label}
+                              </button>
+                            </li>
+                          ))}
                         </ul>
                       </>
                     )}
